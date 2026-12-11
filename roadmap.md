@@ -4,3 +4,4 @@
 - [x] GGS Beauty: pita bawah bergelombang dengan hiasan kepang dan pita
 - [x] GGS Beauty: hapus hiasan kepang/pita di atas footer (tepi bergelombang tetap)
 - [x] Frame kolaborasi GGS Beauty x GGS Cowok (satu poster bersama)
+- [x] Poster promo weekend desain bersama: all treatment diskon 50%, 12-13 Desember 2026

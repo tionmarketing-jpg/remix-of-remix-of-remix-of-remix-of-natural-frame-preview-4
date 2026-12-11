@@ -31,3 +31,6 @@ use the editor.
 
 ## Posters
 - Posters are prebuilt 2160x2880 PNGs made by `scripts/build_libur_*.py` (Pillow) and uploaded as assets; the page only shows and downloads them. Why: crisp HD downloads without browser rendering differences. To change poster text, edit the script, rerun, upload a fresh asset and switch the import.
+
+## Poster scripts
+- Collab posters share one frame: `scripts/build_libur_collab.py` builds header, photos and footer above its `# --- content` marker, and other collab scripts exec that part and draw only their own content. Why: one place to change the shared Beauty x Cowok identity.

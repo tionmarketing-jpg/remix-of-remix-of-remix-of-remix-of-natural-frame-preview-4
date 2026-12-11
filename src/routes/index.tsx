@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
 import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
+import promo from "@/assets/ggs-promo-weekend-diskon-50.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GGS — Poster Hari Ini Libur" },
+      { title: "GGS — Poster Promo & Libur" },
       { name: "description", content: "Poster libur GGS Beauty dan GGS Cowok, buka kembali Sabtu, 12 Desember 2026." },
-      { property: "og:title", content: "GGS — Poster Hari Ini Libur" },
+      { property: "og:title", content: "GGS — Poster Promo & Libur" },
       { property: "og:description", content: "Buka kembali Sabtu, 12 Desember 2026." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/")({
 });
 
 const POSTERS = [
+  { label: "Promo Weekend Diskon 50%", src: promo.url, file: "ggs-promo-weekend-diskon-50-HD.png", alt: "GGS Beauty dan GGS Barber: spesial weekend Sabtu & Minggu, diskon 50% all treatment dari harga normal, 12 – 13 Desember 2026, booking sebelum penuh" },
   { label: "GGS Beauty", src: beauty.url, file: "ggs-beauty-libur-hari-ini-HD.png", alt: "GGS Beauty: Hari Ini Libur dalam bingkai kepang pink, besok buka kembali Sabtu, 12 Desember 2026" },
   { label: "GGS Beauty Identitas Baru", src: beautyBaru.url, file: "ggs-beauty-libur-identitas-HD.png", alt: "GGS Beauty Salon & Spa: Hari Ini Libur dengan header dan footer pink, besok buka kembali Sabtu, 12 Desember 2026" },
   { label: "GGS Beauty × GGS Cowok", src: kolab.url, file: "ggs-beauty-cowok-libur-kolaborasi-HD.png", alt: "Poster kolaborasi GGS Beauty dan GGS Barber: Hari Ini Libur, besok buka kembali Sabtu, 12 Desember 2026" },

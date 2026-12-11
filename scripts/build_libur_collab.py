@@ -31,7 +31,7 @@ def hgrad(stops, xs, x0, x1):
 bsrc, csrc = Image.open(BEAUTY).convert('RGB'), Image.open(COWOK).convert('RGB')
 
 # --- background: Beauty photo left, barbershop right, diagonal seam -------------------
-top = round(.10 * W)
+top = globals().get('PHOTO_TOP', round(.10 * W))      # other collab posters reuse this frame with their own photo start and veil
 def half(path):
     ph = Image.open(path).convert('RGB'); hw, hh = W // 2 + 160, H - top
     k = max(hw / ph.width, hh / ph.height)
@@ -47,7 +47,7 @@ photo.paste(lp, (0, 0), lm.filter(ImageFilter.GaussianBlur(2)))
 ImageDraw.Draw(photo).line((CX + 130, 0, CX - 130, H), fill=PAPER, width=10)
 ys = np.arange(H, dtype=np.float32)
 fade = np.clip((ys - top) / (.04 * W), 0, 1)
-veil = np.interp(ys / H, [0, .36, .49, .60, 1], [.95, .95, .6, 0, 0])
+veil = np.interp(ys / H, globals().get('VEIL', [0, .36, .49, .60, 1]), [.95, .95, .6, 0, 0])
 alpha = (fade * (1 - veil))[:, None, None]
 img = Image.fromarray((np.array(PAPER, np.float32) * (1 - alpha) + np.asarray(photo, np.float32) * alpha).astype(np.uint8))
 
