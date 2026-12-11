@@ -1,19 +1,30 @@
 """GGS Beauty x GGS Cowok weekend promo poster, 2160x2880: all treatment 50% off, 12-13 Desember 2026.
 Uses the shared collab frame from build_libur_collab.py (everything above its "# --- content" marker)."""
 import os, sys
-from PIL import Image, ImageFilter
-PHOTO_TOP, VEIL = 1000, [0, .6, .635, .66, 1]          # more room for the offer: photos start lower
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
+PHOTO_TOP, VEIL, VEIL_A = 0, [0, .55, .59, .625, 1], [.86, .86, .55, 0, 0]   # full-bleed background, faded behind the offer text
 SRC = '/tmp/ggsrepo/src/assets/'
+W, H = 2160, 2880
 
-def place(name, k, x0, oy, out):
-    """Own photos for the cover (not the Libur ones): scale by k, crop 1240 wide from x0, push down by oy so the
-    heads land in the clear band between the offer and the date plaque; the hidden top is a blur of the photo's top."""
-    ph = Image.open(SRC + name).convert('RGB'); ph = ph.resize((round(ph.width * k), round(ph.height * k)), Image.LANCZOS)
-    ph = ph.crop((x0, 0, x0 + 1240, ph.height))
-    cv = ph.crop((0, 0, 1240, 60)).resize((1240, 1880)).filter(ImageFilter.GaussianBlur(40))
-    cv.paste(ph, (0, oy)); cv.save(out); return out
-PH_B = place('ggs-we-are-open-pink.jpg', 1.14, 0, 425, '/tmp/gen/promo_half_b.png')
-PH_C = place('ggs-men-perm-chair-v3.jpg', 1.0, 0, 490, '/tmp/gen/promo_half_c.png')
+def model(name, k, cx, top, flip=False, tint=None):
+    """One hair model as a full-height layer: the sharp photo scaled by k with its top edge at `top` and centre at cx,
+    feathered into a heavy blur of itself so its studio backdrop carries on to every edge of the poster."""
+    ph = Image.open(SRC + name).convert('RGB')
+    if flip: ph = ImageOps.mirror(ph)
+    if tint: ph = ImageChops.multiply(ph, Image.new('RGB', ph.size, tint))
+    ph = ph.resize((round(ph.width * k), round(ph.height * k)), Image.LANCZOS)
+    x0 = cx - ph.width // 2
+    cv = ph.crop((0, 0, ph.width, 40)).resize((W, H)).filter(ImageFilter.GaussianBlur(60))   # backdrop colour from the photo's top strip
+    m = Image.new('L', ph.size, 0); f = 150
+    ImageDraw.Draw(m).rectangle((f, f, ph.width - f, ph.height), fill=255)
+    cv.paste(ph, (x0, top), m.filter(ImageFilter.GaussianBlur(f / 2)))
+    return cv
+woman = model('ggs-hair-card-wolfcut.jpg', 1.3, 520, 1470)
+man = model('ggs-men-pompadour.jpg', 1.16, 1670, 1440, flip=True, tint=(255, 240, 232))     # warmed so the grey backdrop sits with the pink
+xs = np.clip((np.arange(W, dtype=np.float32) - 930) / 380, 0, 1); xs = xs * xs * (3 - 2 * xs)   # wide soft blend, no seam
+mix = Image.fromarray(np.repeat((xs * 255).astype(np.uint8)[None], H, 0))
+BG = '/tmp/gen/promo_bg.png'; Image.composite(man, woman, mix).save(BG)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_libur_collab.py')).read().split('# --- content')[0])
 
 def tracked(t): return ' '.join(t.replace(' ', '  '))

@@ -39,16 +39,19 @@ def half(path):
     ph = ph.resize((round(ph.width * k), round(ph.height * k)), Image.LANCZOS)
     ox = (ph.width - hw) // 2
     return ph.crop((ox, 0, ox + hw, hh))
-photo = Image.new('RGB', (W, H), PAPER)
-photo.paste(half(PH_C), (W // 2 - 160, top))
-lm = Image.new('L', (W, H), 0)
-ImageDraw.Draw(lm).polygon([(0, 0), (CX + 130, 0), (CX - 130, H), (0, H)], fill=255)
-lp = Image.new('RGB', (W, H), PAPER); lp.paste(half(PH_B), (0, top))
-photo.paste(lp, (0, 0), lm.filter(ImageFilter.GaussianBlur(2)))
-ImageDraw.Draw(photo).line((CX + 130, 0, CX - 130, H), fill=PAPER, width=10)
+if globals().get('BG'):                                  # a collab poster may bring one full-bleed background instead of the two halves
+    photo = Image.open(BG).convert('RGB').resize((W, H), Image.LANCZOS)
+else:
+    photo = Image.new('RGB', (W, H), PAPER)
+    photo.paste(half(PH_C), (W // 2 - 160, top))
+    lm = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(lm).polygon([(0, 0), (CX + 130, 0), (CX - 130, H), (0, H)], fill=255)
+    lp = Image.new('RGB', (W, H), PAPER); lp.paste(half(PH_B), (0, top))
+    photo.paste(lp, (0, 0), lm.filter(ImageFilter.GaussianBlur(2)))
+    ImageDraw.Draw(photo).line((CX + 130, 0, CX - 130, H), fill=PAPER, width=10)
 ys = np.arange(H, dtype=np.float32)
 fade = np.clip((ys - top) / (.04 * W), 0, 1)
-veil = np.interp(ys / H, globals().get('VEIL', [0, .36, .49, .60, 1]), [.95, .95, .6, 0, 0])
+veil = np.interp(ys / H, globals().get('VEIL', [0, .36, .49, .60, 1]), globals().get('VEIL_A', [.95, .95, .6, 0, 0]))
 alpha = (fade * (1 - veil))[:, None, None]
 img = Image.fromarray((np.array(PAPER, np.float32) * (1 - alpha) + np.asarray(photo, np.float32) * alpha).astype(np.uint8))
 

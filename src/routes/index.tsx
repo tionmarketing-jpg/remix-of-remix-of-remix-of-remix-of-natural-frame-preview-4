@@ -9,7 +9,7 @@ import harga6 from "@/assets/ggs-harga-promo-bersama-6-body.png.asset.json";
 import harga7 from "@/assets/ggs-harga-promo-bersama-7-paket-anak.png.asset.json";
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
 import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
-import promo from "@/assets/ggs-promo-weekend-diskon-50-foto-baru.png.asset.json";
+import promo from "@/assets/ggs-promo-weekend-diskon-50-model-rambut.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
 

@@ -8,3 +8,4 @@
 - [x] Slide harga promo GGS Beauty (harga normal dicoret, diskon 50%), 7 slide per kategori; halaman pakai tab
 - [x] Slide harga promo memakai header dan footer bersama (sama dengan sampul promo)
 - [x] Poster promo (sampul) memakai foto berbeda dari poster libur
+- [x] Sampul promo: latar penuh model rambut cewek + cowok yang menyatu, dipudarkan di bagian teks
