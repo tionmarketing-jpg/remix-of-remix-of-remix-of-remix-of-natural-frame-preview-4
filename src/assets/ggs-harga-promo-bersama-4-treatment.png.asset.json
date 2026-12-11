@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "5e3f5126-c647-4aff-a63b-7392f25e6d8e",
-  "project_id": "f75302ef-1874-40ad-aa29-365d40f38a9b",
-  "url": "/__l5e/assets-v1/5e3f5126-c647-4aff-a63b-7392f25e6d8e/ggs-harga-promo-bersama-4-treatment.png",
-  "r2_key": "a/v1/f75302ef-1874-40ad-aa29-365d40f38a9b/5e3f5126-c647-4aff-a63b-7392f25e6d8e/ggs-harga-promo-bersama-4-treatment.png",
-  "original_filename": "ggs-harga-promo-bersama-4-treatment.png",
-  "size": 871567,
   "content_type": "image/png",
-  "created_at": "2026-12-11T06:02:13Z"
+  "created_at": "2026-12-11T06:02:13Z",
+  "original_filename": "ggs-harga-promo-bersama-4-treatment.png",
+  "project_id": "cb6141bc-ddfb-4979-9deb-7afca339e372",
+  "r2_key": "a/v1/cb6141bc-ddfb-4979-9deb-7afca339e372/5e3f5126-c647-4aff-a63b-7392f25e6d8e/ggs-harga-promo-bersama-4-treatment.png",
+  "size": 871567,
+  "url": "/__l5e/assets-v1/5e3f5126-c647-4aff-a63b-7392f25e6d8e/ggs-harga-promo-bersama-4-treatment.png",
+  "version": 1
 }

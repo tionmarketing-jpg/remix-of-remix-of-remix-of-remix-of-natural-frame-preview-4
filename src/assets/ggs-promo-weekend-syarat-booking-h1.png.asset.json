@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "1541c9a3-8ae8-4db8-bdec-18ec4c90df08",
-  "project_id": "f75302ef-1874-40ad-aa29-365d40f38a9b",
-  "url": "/__l5e/assets-v1/1541c9a3-8ae8-4db8-bdec-18ec4c90df08/ggs-promo-weekend-syarat-booking-h1.png",
-  "r2_key": "a/v1/f75302ef-1874-40ad-aa29-365d40f38a9b/1541c9a3-8ae8-4db8-bdec-18ec4c90df08/ggs-promo-weekend-syarat-booking-h1.png",
-  "original_filename": "ggs-promo-weekend-syarat-booking-h1.png",
-  "size": 1661122,
   "content_type": "image/png",
-  "created_at": "2026-12-11T10:51:41Z"
+  "created_at": "2026-12-11T10:51:41Z",
+  "original_filename": "ggs-promo-weekend-syarat-booking-h1.png",
+  "project_id": "cb6141bc-ddfb-4979-9deb-7afca339e372",
+  "r2_key": "a/v1/cb6141bc-ddfb-4979-9deb-7afca339e372/1541c9a3-8ae8-4db8-bdec-18ec4c90df08/ggs-promo-weekend-syarat-booking-h1.png",
+  "size": 1661122,
+  "url": "/__l5e/assets-v1/1541c9a3-8ae8-4db8-bdec-18ec4c90df08/ggs-promo-weekend-syarat-booking-h1.png",
+  "version": 1
 }
