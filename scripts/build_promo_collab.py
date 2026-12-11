@@ -1,4 +1,4 @@
-"""GGS Beauty x GGS Cowok weekend promo poster, 2160x2880: all treatment 50% off, 12-13 Desember 2026.
+"""GGS Beauty x GGS Cowok weekend promo poster, 2160x2880: Beauty all treatment 50% off, Barber haircuts 20% and the rest 50%, 12-13 Desember 2026.
 Uses the shared collab frame from build_libur_collab.py (everything above its "# --- content" marker)."""
 import os, sys
 import numpy as np
@@ -40,10 +40,16 @@ tl = Image.new('L', (W, H), 0); ImageDraw.Draw(tl).text((CX, 1236), '50%', font=
 shadow(img, tl, (8, 12), 10, .18)
 img.paste(hgrad([ROSE, (190, 70, 70), GOLD], [0, .5, 1], CX - lw / 2, CX + lw / 2), (0, 0), tl)
 d = ImageDraw.Draw(img)
-af = F('dm-sans-700-normal', 70); at = tracked('ALL TREATMENT'); aw = d.textlength(at, font=af)
-d.rounded_rectangle((CX - aw / 2 - 80, 1500, CX + aw / 2 + 80, 1632), radius=70, fill=INK)
-d.text((CX, 1566), at, font=af, fill=GL, anchor='mm')
-d.text((CX, 1716), 'dari harga normal', font=F('playfair-display-500-italic', 76), fill=WINE, anchor='mm')
+# who gets what: Beauty 50% on everything, Barber 20% on haircuts and 50% on the rest
+pf = F('dm-sans-700-normal', 52)
+for y0, t, bg, fg in ((1492, 'BEAUTY   ·   ALL TREATMENT 50%', ROSE, (255, 255, 255)),
+                      (1610, 'BARBER   ·   POTONG RAMBUT 20%   ·   LAINNYA 50%', INK, GL)):
+    w = d.textlength(t, font=pf)
+    pm_ = Image.new('L', (W, H), 0); ImageDraw.Draw(pm_).rounded_rectangle((CX - w / 2 - 64, y0, CX + w / 2 + 64, y0 + 100), radius=50, fill=255)
+    shadow(img, pm_, (0, 8), 12, .25)
+    img.paste(Image.new('RGB', (W, H), bg), (0, 0), pm_)
+    d = ImageDraw.Draw(img); d.text((CX, y0 + 50), t, font=pf, fill=fg, anchor='mm')
+d.text((CX, 1784), 'dari harga normal', font=F('playfair-display-500-italic', 76), fill=WINE, anchor='mm')
 
 # date plaque with the "book before it's full" tag riding its top edge
 px0, py0, px1, py1 = 380, 2236, 1780, 2452

@@ -11,3 +11,4 @@
 - [x] Sampul promo: latar penuh model rambut cewek + cowok yang menyatu, dipudarkan di bagian teks
 - [x] Slide harga promo GGS Cowok (2 slide: Hair Cut & Addition, Styling & Paket), diskon 50%
 - [x] Revisi GGS Cowok: Hair Cut dan Paket Ekonomis diskon 20% (lainnya tetap 50%)
+- [x] Sampul promo: jelaskan cewek all treatment 50%, cowok potong rambut 20% dan lainnya 50%
