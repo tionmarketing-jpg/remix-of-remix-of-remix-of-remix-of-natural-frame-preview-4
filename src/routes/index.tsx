@@ -15,15 +15,35 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+async function download() {
+  const res = await fetch(frame.url);
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ggs-libur-hari-ini-HD.png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function Index() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background p-4">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-background p-4">
       <img
         src={frame.url}
         alt="GGS Feed 81: Hari Ini Libur, besok buka kembali Sabtu, 12 Desember 2026, dalam bingkai kepang pink"
         fetchPriority="high"
         className="aspect-[3/4] w-full max-w-[540px] shadow-poster"
       />
+      <button
+        type="button"
+        onClick={download}
+        className="rounded-full bg-rose px-7 py-3 font-semibold text-paper shadow-poster transition hover:opacity-90"
+      >
+        Download PNG (2160 × 2880, HD)
+      </button>
     </main>
   );
 }
