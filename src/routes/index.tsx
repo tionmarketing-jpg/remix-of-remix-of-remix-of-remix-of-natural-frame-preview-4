@@ -12,7 +12,7 @@ import hargaCowok2 from "@/assets/ggs-harga-promo-cowok-2-paket-20.png.asset.jso
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
 import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
 import promo from "@/assets/ggs-promo-weekend-beauty-50-barber-potong-20.png.asset.json";
-import syarat from "@/assets/ggs-promo-weekend-syarat-booking-h1.png.asset.json";
+import syarat from "@/assets/ggs-promo-weekend-syarat-foto-kuku-pijat.png.asset.json";
 import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
 
