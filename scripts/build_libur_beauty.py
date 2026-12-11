@@ -54,23 +54,6 @@ pm = pm.resize((W, H), Image.LANCZOS)
 shadow(img, pm, (0, -10), 30, .35)
 img.paste(grad, (0, 0), pm)
 
-# braid: overlapping tilted strands riding just above the scallops
-def strand(cx, cy, ang, col, hi):
-    L = Image.new('RGBA', (120, 60), 0); ld = ImageDraw.Draw(L)
-    ld.ellipse((4, 6, 116, 54), fill=col); ld.ellipse((26, 14, 90, 28), fill=hi)
-    L = L.rotate(ang, resample=Image.BICUBIC, expand=True)
-    img.paste(L, (round(cx - L.width / 2), round(cy - L.height / 2)), L)
-BY = Y0 - R - 34
-bsh = Image.new('L', (W, H), 0); ImageDraw.Draw(bsh).rectangle((0, BY - 26, W, BY + 30), fill=255)
-shadow(img, bsh, (0, 10), 16, .3)
-for i, x in enumerate(range(-40, W + 80, 72)):
-    up = i % 2 == 0
-    strand(x, BY, 28 if up else -28, (150, 40, 88, 255) if up else (196, 70, 122, 255), (236, 150, 186, 200))
-def bow(cx, cy):
-    for sx in (-1, 1):
-        ImageDraw.Draw(img).polygon([(cx, cy), (cx + sx * 92, cy - 52), (cx + sx * 92, cy + 52)], fill=ROSE)
-    ImageDraw.Draw(img).ellipse((cx - 26, cy - 26, cx + 26, cy + 26), fill=WINE)
-bow(CX, BY)
 
 d = ImageDraw.Draw(img)
 rf = lambda s: ImageFont.truetype(G + 'righteous.ttf', s)
