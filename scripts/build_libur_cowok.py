@@ -27,6 +27,20 @@ ref = Image.open(REF).convert('RGB').crop((295, 281, 1345, 1681))
 ra = np.asarray(ref, dtype=np.float32)
 img = Image.new('RGB', (W, H), PAPER)
 
+# --- background: barbershop photo under a paper veil (same recipe as the GGS Cowok contact slide) ---
+ph = Image.open(G + 'ggs-men-contact-barber.jpg').convert('RGB')
+top = round(.10 * W); k = max(W / ph.width, (H - top) / ph.height)
+ph = ph.resize((round(ph.width * k), round(ph.height * k)), Image.LANCZOS)
+ox = (ph.width - W) // 2; ph = ph.crop((ox, 0, ox + W, H - top))
+ys = np.arange(H, dtype=np.float32)
+fade = np.clip((ys - top) / (.04 * W), 0, 1)                                   # photo fades in below the header
+veil = np.interp(ys / H, [0, .34, .48, .62, 1], [.94, .94, .62, 0, 0])         # paper veil keeps the title readable
+alpha = fade * (1 - veil)
+pa = np.zeros((H, W, 3), np.float32); pa[top:] = np.asarray(ph, np.float32)
+out_bg = np.array(PAPER, np.float32) * (1 - alpha)[:, None, None] + pa * alpha[:, None, None]
+dark = np.interp(ys / H, [0, .66, .86, 1], [0, 0, .5, .62])[:, None, None]     # deepen the bottom for the date plaque
+img = Image.fromarray((out_bg * (1 - dark) + np.array(INK, np.float32) * dark).astype(np.uint8))
+
 # --- gold footer ribbon -------------------------------------------------------
 row = ra[1393].copy()                          # clean row under the pills
 row[978:] = row[978]                         # past the ribbon edge the row is paper: hold the gold
@@ -78,29 +92,28 @@ img.paste(Image.new('RGB', (W, H), (0, 0, 0)), (0, 0), sh)
 img.paste(Image.new('RGB', size, (8, 8, 8)), pos, wmc)
 
 # --- content ------------------------------------------------------------------
+GL = (228, 189, 97)
 d = ImageDraw.Draw(img)
-d.text((CX, 716), 'Hari Ini', font=F('poppins-700-normal', 150), fill=INK, anchor='mm')
-d.text((CX, 900), 'Libur', font=F('poppins-800-normal', 210), fill=GOLD, anchor='mm')
+kf = F('dm-sans-700-normal', 46); kt = 'P E N G U M U M A N'; kw = d.textlength(kt, font=kf)
+d.rounded_rectangle((CX - kw / 2 - 62, 598, CX + kw / 2 + 62, 694), radius=48, fill=INK)
+d.text((CX, 646), kt, font=kf, fill=GL, anchor='mm')
+d.text((CX, 836), 'Hari Ini', font=F('poppins-700-normal', 170), fill=INK, anchor='mm')
+lf = F('poppins-800-normal', 340)
+d.text((CX + 7, 1097), 'LIBUR', font=lf, fill=(255, 255, 255), anchor='mm')    # soft paper lift behind the word
+d.text((CX, 1090), 'LIBUR', font=lf, fill=GOLD, anchor='mm')
+d.line((CX - 420, 1292, CX - 60, 1292), fill=GOLD, width=6); d.line((CX + 60, 1292, CX + 420, 1292), fill=GOLD, width=6)
+d.regular_polygon((CX, 1292, 22), 4, rotation=45, fill=GOLD)
+d.text((CX, 1372), 'Mohon maaf, hari ini kami tutup dulu', font=F('dm-sans-600-normal', 64), fill=INK, anchor='mm')
 
-cw, ch, pad, lab = 1040, 1290, 34, 210
-cx0, cy0 = CX - cw // 2, 1050
+# date plaque over the photo
+px0, py0, px1, py1 = 330, 2130, 1830, 2460
 shd = Image.new('L', (W, H), 0)
-ImageDraw.Draw(shd).rounded_rectangle((cx0, cy0 + 26, cx0 + cw, cy0 + ch + 26), radius=46, fill=110)
-img.paste(Image.new('RGB', (W, H), (60, 60, 55)), (0, 0), shd.filter(ImageFilter.GaussianBlur(36)))
+ImageDraw.Draw(shd).rounded_rectangle((px0, py0 + 24, px1, py1 + 24), radius=70, fill=150)
+img.paste(Image.new('RGB', (W, H), (0, 0, 0)), (0, 0), shd.filter(ImageFilter.GaussianBlur(40)))
 d = ImageDraw.Draw(img)
-d.rounded_rectangle((cx0, cy0, cx0 + cw, cy0 + ch), radius=46, fill=(255, 255, 255))
-ph = Image.open(G + 'ggs-men-contact-barber.jpg').convert('RGB')
-pw, phh = cw - 2 * pad, ch - pad - lab
-k = max(pw / ph.width, phh / ph.height)
-ph = ph.resize((round(ph.width * k), round(ph.height * k)), Image.LANCZOS)
-ox, oy = (ph.width - pw) // 2, round((ph.height - phh) * .35)
-ph = ph.crop((ox, oy, ox + pw, oy + phh))
-m = Image.new('L', (pw, phh), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, pw - 1, phh - 1), radius=26, fill=255)
-img.paste(ph, (cx0 + pad, cy0 + pad), m)
-ly = cy0 + pad + phh
-d.text((CX, ly + 66), 'B E S O K   B U K A   K E M B A L I', font=F('dm-sans-700-normal', 38), fill=GOLD, anchor='mm')
-d.text((CX, ly + 138), 'Sabtu, 12 Desember 2026', font=F('poppins-700-normal', 66), fill=INK, anchor='mm')
-d.text((CX, 2452), 'Mohon maaf, sampai jumpa besok ya.', font=F('dm-sans-500-normal', 62), fill=GREY, anchor='mm')
+d.rounded_rectangle((px0, py0, px1, py1), radius=70, fill=INK, outline=GL, width=6)
+d.text((CX, py0 + 100), 'B E S O K   B U K A   K E M B A L I', font=F('dm-sans-700-normal', 46), fill=GL, anchor='mm')
+d.text((CX, py0 + 216), 'Sabtu, 12 Desember 2026', font=F('poppins-700-normal', 98), fill=(255, 255, 255), anchor='mm')
 
 out = sys.argv[1] if len(sys.argv) > 1 else G + 'men81.png'
 img.save(out, optimize=True); img.resize((900, 1200), Image.LANCZOS).save(G + 'men81p.png')
