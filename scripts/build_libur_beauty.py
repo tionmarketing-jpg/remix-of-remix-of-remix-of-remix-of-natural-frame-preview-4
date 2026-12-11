@@ -4,8 +4,9 @@ Same geometry as the GGS Cowok frame (scripts/build_libur_cowok.py) so both bran
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np, glob, os, sys
 
-UP = '/mnt/user-uploads/projects/39302b1a-c16c-4bde-ade7-3fe8615226fc/'
-REF, LOGO = UP + 'IMG_6053.png', UP + '0DB4477D-48D9-40FC-8943-F4A4D046B8CE.png'
+# Logo and "Book Now!" lettering are lifted from the previous build of this poster (same geometry);
+# fetch it from the old asset URL when rebuilding on a fresh machine.
+BASE = '/tmp/cur/ggs-beauty-libur-kepang-bawah.png'
 PHOTO = '/tmp/ggsrepo/scripts/ggs-feed/libur81-inputs/pinterest-ai.png'
 FONTS, G = '/tmp/ggsrepo/public/fonts/', '/tmp/gen/'
 W, H, CX = 2160, 2880, 1080
@@ -44,7 +45,7 @@ t = np.abs(np.arange(W, dtype=np.float32) - CX) / CX
 stops = np.array([(255, 232, 239), (247, 170, 198), (214, 72, 128)], np.float32)
 row = np.stack([np.interp(t, [0, .55, 1], stops[:, c]) for c in range(3)], 1)
 grad = Image.fromarray(np.repeat(row[None], H, 0).astype(np.uint8))
-# Beauty's own footer shape: a scalloped hem with a braid along it (Cowok keeps the trapezoid)
+# Beauty's own footer shape: a plain scalloped hem (Cowok keeps the trapezoid)
 S = 2; Y0, R = round(1253.5 * K) + 20, 54
 pm = Image.new('L', (W * S, H * S), 0); pd = ImageDraw.Draw(pm)
 pd.rectangle((0, Y0 * S, W * S, H * S), fill=255)
@@ -66,24 +67,11 @@ def pill(x0, x1, text, tw):
 pill(150, 430, '@ggsbeauty.hair.co', 222)
 pill(651, 911, '0823-4277-7723', 207)
 
-ra = np.asarray(Image.open(REF).convert('RGB').crop((295, 281, 1345, 1681)), dtype=np.float32)
-bx = (474, 1280, 604, 1372)                    # "Book Now!" lettering from the GGS Cowok ref
-c = ra[bx[1]:bx[3], bx[0]:bx[2]].mean(2); bg = np.percentile(c, 97)
-bm = Image.fromarray((np.clip((bg - c) / (bg - 25), 0, 1) * 255).astype(np.uint8))
-size = (round((bx[2] - bx[0]) * K), round((bx[3] - bx[1]) * K))
-img.paste(Image.new('RGB', size, WINE), (round(bx[0] * K), round(bx[1] * K)), crisp(bm, size))
+base = Image.open(BASE).convert('RGB')
+for box in ((975, 2633, 1243, 2823), (100, 100, 560, 570)):   # Book Now lettering, round logo with its shadow
+    img.paste(base.crop(box), box[:2])
 
-# --- header: round logo left, wordmark right -------------------------------------
-lg = Image.open(LOGO).convert('RGB')
-lm = Image.new('L', (lg.width * 2, lg.height * 2), 0)
-ImageDraw.Draw(lm).ellipse(((621 - 615) * 2, (613 - 608) * 2, (621 + 615) * 2, (613 + 608) * 2), fill=255)
-lm = lm.resize(lg.size, Image.LANCZOS)
-box = lm.getbbox(); lg, lm = lg.crop(box), lm.crop(box)
-LD = 300; lg, lm = lg.resize((LD, LD), Image.LANCZOS), lm.resize((LD, LD), Image.LANCZOS)
-lpos = (round((74 + 228) / 2 * K - LD / 2), round((47 + 262) / 2 * K - LD / 2))
-shadow(img, lm, (lpos[0], lpos[1] + 14), 22, .3)
-img.paste(lg, lpos, lm)
-
+# --- header: round logo left (above), wordmark right -----------------------------
 d = ImageDraw.Draw(img)
 wcx = round((826 + 974) / 2 * K)
 bs = 60

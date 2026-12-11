@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
-import beautyBaru from "@/assets/ggs-beauty-libur-kepang-bawah.png.asset.json";
+import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
+import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/")({
 const POSTERS = [
   { label: "GGS Beauty", src: beauty.url, file: "ggs-beauty-libur-hari-ini-HD.png", alt: "GGS Beauty: Hari Ini Libur dalam bingkai kepang pink, besok buka kembali Sabtu, 12 Desember 2026" },
   { label: "GGS Beauty Identitas Baru", src: beautyBaru.url, file: "ggs-beauty-libur-identitas-HD.png", alt: "GGS Beauty Salon & Spa: Hari Ini Libur dengan header dan footer pink, besok buka kembali Sabtu, 12 Desember 2026" },
+  { label: "GGS Beauty × GGS Cowok", src: kolab.url, file: "ggs-beauty-cowok-libur-kolaborasi-HD.png", alt: "Poster kolaborasi GGS Beauty dan GGS Barber: Hari Ini Libur, besok buka kembali Sabtu, 12 Desember 2026" },
   { label: "GGS Cowok", src: cowok.url, file: "ggs-cowok-libur-hari-ini-HD.png", alt: "GGS Barber Hairstudio: Hari Ini Libur, besok buka kembali Sabtu, 12 Desember 2026" },
 ];
 
