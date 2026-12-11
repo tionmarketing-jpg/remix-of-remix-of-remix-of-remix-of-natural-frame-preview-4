@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "2c175c88-0690-4610-8339-904d3819f6ee",
-  "project_id": "9f4904aa-445f-4a24-8f08-c8875b54bf17",
-  "url": "/__l5e/assets-v1/2c175c88-0690-4610-8339-904d3819f6ee/ggs-beauty-libur-kepang-bawah.png",
-  "r2_key": "a/v1/9f4904aa-445f-4a24-8f08-c8875b54bf17/2c175c88-0690-4610-8339-904d3819f6ee/ggs-beauty-libur-kepang-bawah.png",
-  "original_filename": "ggs-beauty-libur-kepang-bawah.png",
-  "size": 2636388,
   "content_type": "image/png",
-  "created_at": "2026-12-11T05:30:48Z"
+  "created_at": "2026-12-11T05:30:48Z",
+  "original_filename": "ggs-beauty-libur-kepang-bawah.png",
+  "project_id": "f75302ef-1874-40ad-aa29-365d40f38a9b",
+  "r2_key": "a/v1/f75302ef-1874-40ad-aa29-365d40f38a9b/2c175c88-0690-4610-8339-904d3819f6ee/ggs-beauty-libur-kepang-bawah.png",
+  "size": 2636388,
+  "url": "/__l5e/assets-v1/2c175c88-0690-4610-8339-904d3819f6ee/ggs-beauty-libur-kepang-bawah.png",
+  "version": 1
 }
