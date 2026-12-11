@@ -13,3 +13,4 @@
 - [x] Revisi GGS Cowok: Hair Cut dan Paket Ekonomis diskon 20% (lainnya tetap 50%)
 - [x] Sampul promo: jelaskan cewek all treatment 50%, cowok potong rambut 20% dan lainnya 50%
 - [x] Slide syarat promo (desain bersama): berlaku jika booking H-1, datang langsung tidak berlaku
+- [ ] Slide syarat promo: foto diganti model lain (kuku + pijat pria)

@@ -2,6 +2,9 @@
 walk-ins at the location pay the normal price. Wears the promo cover's background and frame (build_promo_collab.py above its "# --- offer" marker)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
+# its own pair of photos so the carousel does not repeat the cover: nail art for Beauty, a men's massage for Barber
+LEFT = dict(name='ggs-nail-card-floral.jpg', k=1.3, cx=520, top=1290)
+RIGHT = dict(name='/tmp/gen/pijat-pria.png', k=.9, cx=1670, top=1240, tint=(255, 244, 238))   # generated photo, kept as asset ggs-foto-pijat-pria.png
 exec(open(os.path.join(HERE, 'build_promo_collab.py')).read().split('# --- offer')[0])
 
 def tracked(t): return ' '.join(t.replace(' ', '  '))

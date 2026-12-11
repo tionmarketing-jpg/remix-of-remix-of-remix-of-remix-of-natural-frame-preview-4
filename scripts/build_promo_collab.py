@@ -10,7 +10,7 @@ W, H = 2160, 2880
 def model(name, k, cx, top, flip=False, tint=None):
     """One hair model as a full-height layer: the sharp photo scaled by k with its top edge at `top` and centre at cx,
     feathered into a heavy blur of itself so its studio backdrop carries on to every edge of the poster."""
-    ph = Image.open(SRC + name).convert('RGB')
+    ph = Image.open(os.path.join(SRC, name)).convert('RGB')
     if flip: ph = ImageOps.mirror(ph)
     if tint: ph = ImageChops.multiply(ph, Image.new('RGB', ph.size, tint))
     ph = ph.resize((round(ph.width * k), round(ph.height * k)), Image.LANCZOS)
@@ -20,8 +20,9 @@ def model(name, k, cx, top, flip=False, tint=None):
     ImageDraw.Draw(m).rectangle((f, f, ph.width - f, ph.height), fill=255)
     cv.paste(ph, (x0, top), m.filter(ImageFilter.GaussianBlur(f / 2)))
     return cv
-woman = model('ggs-hair-card-wolfcut.jpg', 1.3, 520, 1470)
-man = model('ggs-men-pompadour.jpg', 1.16, 1670, 1440, flip=True, tint=(255, 240, 232))     # warmed so the grey backdrop sits with the pink
+# slides that reuse this background may bring their own pair of photos (LEFT, RIGHT: arguments for model())
+woman = model(**globals().get('LEFT', dict(name='ggs-hair-card-wolfcut.jpg', k=1.3, cx=520, top=1470)))
+man = model(**globals().get('RIGHT', dict(name='ggs-men-pompadour.jpg', k=1.16, cx=1670, top=1440, flip=True, tint=(255, 240, 232))))     # warmed so the grey backdrop sits with the pink
 xs = np.clip((np.arange(W, dtype=np.float32) - 930) / 380, 0, 1); xs = xs * xs * (3 - 2 * xs)   # wide soft blend, no seam
 mix = Image.fromarray(np.repeat((xs * 255).astype(np.uint8)[None], H, 0))
 BG = '/tmp/gen/promo_bg.png'; Image.composite(man, woman, mix).save(BG)
