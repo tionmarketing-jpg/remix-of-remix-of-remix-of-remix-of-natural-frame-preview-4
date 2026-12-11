@@ -44,14 +44,33 @@ t = np.abs(np.arange(W, dtype=np.float32) - CX) / CX
 stops = np.array([(255, 232, 239), (247, 170, 198), (214, 72, 128)], np.float32)
 row = np.stack([np.interp(t, [0, .55, 1], stops[:, c]) for c in range(3)], 1)
 grad = Image.fromarray(np.repeat(row[None], H, 0).astype(np.uint8))
-S = 2
-pm = Image.new('L', (W * S, (H + 400) * S), 0)
-tr, br = (947.5 * K, 1253.5 * K), (990 * K + 400 * .29, H + 400)
-ImageDraw.Draw(pm).polygon([(x * S, y * S) for x, y in [(W - tr[0], tr[1]), tr, br, (W - br[0], br[1])]], fill=255)
-pm = pm.filter(ImageFilter.GaussianBlur(34 * S)).point(lambda v: 255 if v > 127 else 0)
-pm = pm.resize((W, H + 400), Image.LANCZOS).crop((0, 0, W, H))
+# Beauty's own footer shape: a scalloped hem with a braid along it (Cowok keeps the trapezoid)
+S = 2; Y0, R = round(1253.5 * K) + 20, 54
+pm = Image.new('L', (W * S, H * S), 0); pd = ImageDraw.Draw(pm)
+pd.rectangle((0, Y0 * S, W * S, H * S), fill=255)
+for x in range(-R, W + 2 * R, 2 * R):
+    pd.ellipse(((x - R) * S, (Y0 - R) * S, (x + R) * S, (Y0 + R) * S), fill=255)
+pm = pm.resize((W, H), Image.LANCZOS)
 shadow(img, pm, (0, -10), 30, .35)
 img.paste(grad, (0, 0), pm)
+
+# braid: overlapping tilted strands riding just above the scallops
+def strand(cx, cy, ang, col, hi):
+    L = Image.new('RGBA', (120, 60), 0); ld = ImageDraw.Draw(L)
+    ld.ellipse((4, 6, 116, 54), fill=col); ld.ellipse((26, 14, 90, 28), fill=hi)
+    L = L.rotate(ang, resample=Image.BICUBIC, expand=True)
+    img.paste(L, (round(cx - L.width / 2), round(cy - L.height / 2)), L)
+BY = Y0 - R - 34
+bsh = Image.new('L', (W, H), 0); ImageDraw.Draw(bsh).rectangle((0, BY - 26, W, BY + 30), fill=255)
+shadow(img, bsh, (0, 10), 16, .3)
+for i, x in enumerate(range(-40, W + 80, 72)):
+    up = i % 2 == 0
+    strand(x, BY, 28 if up else -28, (150, 40, 88, 255) if up else (196, 70, 122, 255), (236, 150, 186, 200))
+def bow(cx, cy):
+    for sx in (-1, 1):
+        ImageDraw.Draw(img).polygon([(cx, cy), (cx + sx * 92, cy - 52), (cx + sx * 92, cy + 52)], fill=ROSE)
+    ImageDraw.Draw(img).ellipse((cx - 26, cy - 26, cx + 26, cy + 26), fill=WINE)
+bow(CX, BY)
 
 d = ImageDraw.Draw(img)
 rf = lambda s: ImageFont.truetype(G + 'righteous.ttf', s)

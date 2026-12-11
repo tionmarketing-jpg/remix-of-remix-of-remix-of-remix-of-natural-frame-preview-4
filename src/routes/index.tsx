@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
-import beautyBaru from "@/assets/ggs-beauty-libur-header-presisi.png.asset.json";
+import beautyBaru from "@/assets/ggs-beauty-libur-kepang-bawah.png.asset.json";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png.asset.json";
 
 export const Route = createFileRoute("/")({
