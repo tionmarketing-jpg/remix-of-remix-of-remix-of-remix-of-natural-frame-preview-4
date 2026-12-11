@@ -27,6 +27,7 @@ mix = Image.fromarray(np.repeat((xs * 255).astype(np.uint8)[None], H, 0))
 BG = '/tmp/gen/promo_bg.png'; Image.composite(man, woman, mix).save(BG)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_libur_collab.py')).read().split('# --- content')[0])
 
+# --- offer (build_syarat_promo.py reuses everything above: same background and frame)
 def tracked(t): return ' '.join(t.replace(' ', '  '))
 kf = F('dm-sans-700-normal', 46); kt = tracked('SPESIAL WEEKEND'); kw = d.textlength(kt, font=kf)
 d.rounded_rectangle((CX - kw / 2 - 62, 598, CX + kw / 2 + 62, 694), radius=48, fill=INK)
