@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "1112b4ca-8705-4ce9-947d-7a764181c204",
-  "project_id": "39302b1a-c16c-4bde-ade7-3fe8615226fc",
-  "url": "/__l5e/assets-v1/1112b4ca-8705-4ce9-947d-7a764181c204/ggs-beauty-libur-identitas.png",
-  "r2_key": "a/v1/39302b1a-c16c-4bde-ade7-3fe8615226fc/1112b4ca-8705-4ce9-947d-7a764181c204/ggs-beauty-libur-identitas.png",
-  "original_filename": "ggs-beauty-libur-identitas.png",
-  "size": 3004590,
   "content_type": "image/png",
-  "created_at": "2026-12-11T05:12:03Z"
+  "created_at": "2026-12-11T05:12:03Z",
+  "original_filename": "ggs-beauty-libur-identitas.png",
+  "project_id": "9f4904aa-445f-4a24-8f08-c8875b54bf17",
+  "r2_key": "a/v1/9f4904aa-445f-4a24-8f08-c8875b54bf17/1112b4ca-8705-4ce9-947d-7a764181c204/ggs-beauty-libur-identitas.png",
+  "size": 3004590,
+  "url": "/__l5e/assets-v1/1112b4ca-8705-4ce9-947d-7a764181c204/ggs-beauty-libur-identitas.png",
+  "version": 1
 }
