@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import frame from "@/assets/ggs-feed-81-libur-hari-ini.png.asset.json";
+import frame from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
