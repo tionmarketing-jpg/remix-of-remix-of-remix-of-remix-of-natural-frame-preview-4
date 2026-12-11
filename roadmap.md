@@ -1,1 +1,2 @@
 - [x] Pasang desain asli GGS Feed 81 (bingkai kepang) di preview
+- [x] Poster GGS Cowok "Hari Ini Libur" pakai bingkai asli GGS Cowok dan logo kiriman user
