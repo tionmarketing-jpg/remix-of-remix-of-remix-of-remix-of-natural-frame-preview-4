@@ -1,4 +1,3 @@
-- [x] Pasang desain asli GGS Feed 81 (bingkai kepang) di preview
-- [x] Poster GGS Cowok "Hari Ini Libur" pakai bingkai asli GGS Cowok dan logo kiriman user
-- [x] Poster GGS Cowok: latar foto barbershop, isi baru, header dan footer tetap
-- [x] Poster GGS Beauty dengan header dan footer identitas baru (logo bulat, wordmark Beauty, pita pink)
+# Roadmap
+
+- [x] GGS Beauty: logo dan teks header disamakan ukurannya dengan GGS Cowok

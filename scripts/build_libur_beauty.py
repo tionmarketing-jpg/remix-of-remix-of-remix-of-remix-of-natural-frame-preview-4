@@ -77,19 +77,22 @@ lm = Image.new('L', (lg.width * 2, lg.height * 2), 0)
 ImageDraw.Draw(lm).ellipse(((621 - 615) * 2, (613 - 608) * 2, (621 + 615) * 2, (613 + 608) * 2), fill=255)
 lm = lm.resize(lg.size, Image.LANCZOS)
 box = lm.getbbox(); lg, lm = lg.crop(box), lm.crop(box)
-LD = 350; lg, lm = lg.resize((LD, LD), Image.LANCZOS), lm.resize((LD, LD), Image.LANCZOS)
-lpos = (round((74 + 228) / 2 * K - LD / 2), 118)
+LD = 300; lg, lm = lg.resize((LD, LD), Image.LANCZOS), lm.resize((LD, LD), Image.LANCZOS)
+lpos = (round((74 + 228) / 2 * K - LD / 2), round((47 + 262) / 2 * K - LD / 2))
 shadow(img, lm, (lpos[0], lpos[1] + 14), 22, .3)
 img.paste(lg, lpos, lm)
 
 d = ImageDraw.Draw(img)
-wcx = round((833 + 966) / 2 * K)
+wcx = round((826 + 974) / 2 * K)
+bs = 60
+while d.textlength('Beauty', font=F('yellowtail-400-normal', bs + 2)) <= (974 - 826) * K: bs += 2
+BF = F('yellowtail-400-normal', bs)   # same width as the GGS Cowok wordmark
 wl = Image.new('L', (W, H), 0); wd = ImageDraw.Draw(wl)
-wd.text((wcx, 290), 'Beauty', font=F('yellowtail-400-normal', 140), fill=255, anchor='mm')
+wd.text((wcx, 292), 'Beauty', font=BF, fill=255, anchor='mm')
 shadow(img, wl, (5, 9), 12, .25)
 img.paste(Image.new('RGB', (W, H), ROSE), (0, 0), wl)
 d = ImageDraw.Draw(img)
-d.text((wcx, 398), 'S A L O N   &   S P A', font=F('dm-sans-700-normal', 28), fill=WINE, anchor='mm')
+d.text((wcx, 378), 'S A L O N   &   S P A', font=F('dm-sans-700-normal', 22), fill=WINE, anchor='mm')
 
 # --- content ---------------------------------------------------------------------
 kf = F('dm-sans-700-normal', 46); kt = 'P E N G U M U M A N'; kw = d.textlength(kt, font=kf)
