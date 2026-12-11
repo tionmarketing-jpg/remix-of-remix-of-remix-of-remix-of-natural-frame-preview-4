@@ -6,7 +6,8 @@ import numpy as np, glob, os, sys
 
 BEAUTY, COWOK = '/tmp/cur/ggs-beauty-libur-kepang-bawah.png', '/tmp/cur/cowok.png'
 REPO = '/tmp/ggsrepo/'
-PH_B, PH_C = REPO + 'scripts/ggs-feed/libur81-inputs/pinterest-ai.png', REPO + 'src/assets/ggs-men-contact-barber.jpg'
+PH_B = globals().get('PH_B', REPO + 'scripts/ggs-feed/libur81-inputs/pinterest-ai.png')      # other collab posters may bring their own photos
+PH_C = globals().get('PH_C', REPO + 'src/assets/ggs-men-contact-barber.jpg')
 FONTS, G = REPO + 'public/fonts/', '/tmp/gen/'
 W, H, CX = 2160, 2880, 1080
 WINE, ROSE, BLUSH = (84, 16, 46), (194, 24, 91), (255, 214, 226)

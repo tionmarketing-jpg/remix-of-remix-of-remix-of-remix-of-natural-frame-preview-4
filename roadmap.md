@@ -7,3 +7,4 @@
 - [x] Poster promo weekend desain bersama: all treatment diskon 50%, 12-13 Desember 2026
 - [x] Slide harga promo GGS Beauty (harga normal dicoret, diskon 50%), 7 slide per kategori; halaman pakai tab
 - [x] Slide harga promo memakai header dan footer bersama (sama dengan sampul promo)
+- [x] Poster promo (sampul) memakai foto berbeda dari poster libur

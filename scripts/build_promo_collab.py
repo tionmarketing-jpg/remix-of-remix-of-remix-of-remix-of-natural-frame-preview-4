@@ -1,7 +1,19 @@
 """GGS Beauty x GGS Cowok weekend promo poster, 2160x2880: all treatment 50% off, 12-13 Desember 2026.
 Uses the shared collab frame from build_libur_collab.py (everything above its "# --- content" marker)."""
 import os, sys
-PHOTO_TOP, VEIL = 1000, [0, .59, .64, .68, 1]          # more room for the offer: photos start lower
+from PIL import Image, ImageFilter
+PHOTO_TOP, VEIL = 1000, [0, .6, .635, .66, 1]          # more room for the offer: photos start lower
+SRC = '/tmp/ggsrepo/src/assets/'
+
+def place(name, k, x0, oy, out):
+    """Own photos for the cover (not the Libur ones): scale by k, crop 1240 wide from x0, push down by oy so the
+    heads land in the clear band between the offer and the date plaque; the hidden top is a blur of the photo's top."""
+    ph = Image.open(SRC + name).convert('RGB'); ph = ph.resize((round(ph.width * k), round(ph.height * k)), Image.LANCZOS)
+    ph = ph.crop((x0, 0, x0 + 1240, ph.height))
+    cv = ph.crop((0, 0, 1240, 60)).resize((1240, 1880)).filter(ImageFilter.GaussianBlur(40))
+    cv.paste(ph, (0, oy)); cv.save(out); return out
+PH_B = place('ggs-we-are-open-pink.jpg', 1.14, 0, 425, '/tmp/gen/promo_half_b.png')
+PH_C = place('ggs-men-perm-chair-v3.jpg', 1.0, 0, 490, '/tmp/gen/promo_half_c.png')
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_libur_collab.py')).read().split('# --- content')[0])
 
 def tracked(t): return ' '.join(t.replace(' ', '  '))
