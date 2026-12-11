@@ -7,6 +7,8 @@ import harga4 from "@/assets/ggs-harga-promo-bersama-4-treatment.png.asset.json"
 import harga5 from "@/assets/ggs-harga-promo-bersama-5-massage.png.asset.json";
 import harga6 from "@/assets/ggs-harga-promo-bersama-6-body.png.asset.json";
 import harga7 from "@/assets/ggs-harga-promo-bersama-7-paket-anak.png.asset.json";
+import hargaCowok1 from "@/assets/ggs-harga-promo-cowok-1-hair-cut-addition.png.asset.json";
+import hargaCowok2 from "@/assets/ggs-harga-promo-cowok-2-styling-paket.png.asset.json";
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
 import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
 import promo from "@/assets/ggs-promo-weekend-diskon-50-model-rambut.png.asset.json";
@@ -38,6 +40,8 @@ const PROMO: Poster[] = [
   { label: "Massage", src: harga5.url, file: "ggs-beauty-harga-promo-5-massage-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Massage: harga normal dicoret dan harga diskon 50%" },
   { label: "Body", src: harga6.url, file: "ggs-beauty-harga-promo-6-body-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Body: harga normal dicoret dan harga diskon 50%" },
   { label: "Paket & Anak", src: harga7.url, file: "ggs-beauty-harga-promo-7-paket-anak-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Paket & Anak: harga normal dicoret dan harga diskon 50%" },
+  { label: "Cowok: Hair Cut", src: hargaCowok1.url, file: "ggs-cowok-harga-promo-1-hair-cut-addition-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Cut & Addition: harga normal dicoret dan harga diskon 50%" },
+  { label: "Cowok: Styling & Paket", src: hargaCowok2.url, file: "ggs-cowok-harga-promo-2-styling-paket-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Styling & Paket Ekonomis: harga normal dicoret dan harga diskon 50%" },
 ];
 
 const LIBUR: Poster[] = [

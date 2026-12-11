@@ -9,3 +9,4 @@
 - [x] Slide harga promo memakai header dan footer bersama (sama dengan sampul promo)
 - [x] Poster promo (sampul) memakai foto berbeda dari poster libur
 - [x] Sampul promo: latar penuh model rambut cewek + cowok yang menyatu, dipudarkan di bagian teks
+- [x] Slide harga promo GGS Cowok (2 slide: Hair Cut & Addition, Styling & Paket), diskon 50%

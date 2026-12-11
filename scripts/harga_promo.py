@@ -1,4 +1,5 @@
-"""GGS Beauty price list (from the owner's GGS-Price-List.pdf) and the weekend promo rule: 50% off every normal price."""
+"""GGS Beauty price list (from the owner's GGS-Price-List.pdf), GGS Cowok price list (from the owner's GGS.png, written out
+in full rupiah so halves like 12.500 stay exact) and the weekend promo rule: 50% off every normal price."""
 import re
 
 DISKON = 0.5
@@ -57,4 +58,21 @@ SLIDES = [
         ('Body massage + reflexy + kerok · 120 menit', '195.000'), ('Body massage + bekam', '170.000')]),
         ('Khusus Treatment Anak', [
         ('Potong rambut', '70.000'), ('Nail art', '35.000'), ('Creambath', '80.000'), ('Treatment kutu (1-5 tahun)', '120.000')])]),
+]
+
+# GGS Cowok (Barber Hairstudio). Rows may carry a third item: what the package includes, drawn on a second line.
+SLIDES_COWOK = [
+    ('Hair Cut & Addition', [
+        ('Hair Cut', [('Anak & Pelajar', '25.000'), ('Dewasa (only cut)', '35.000'), ('Botak Licin', '40.000'), ('Panjang Gondrong', '40.000')]),
+        ('Addition', [('Keramas', '10.000'), ('Potong Kumis', '10.000'), ('Potong Jenggot', '10.000'), ('Pijat Kepala · 15 menit', '25.000'),
+                      ('Masker / Facial & Pijat Muka · 15 menit', '30.000'), ('Pijat Kepala Muka Facial Bahu · 30 menit', '50.000'),
+                      ('Creambath Pijat Kepala Bahu · 30 menit', '75.000')])]),
+    ('Styling & Paket', [
+        ('Hair Styling', [('Perming', '250.000'), ('Keratin Smoothing', '300.000'), ('Colouring No Bleaching', '300.000'),
+                          ('Colouring Bleaching', '350.000'), ('Highlight No Bleaching', '250.000'), ('Highlight Bleaching', '300.000')]),
+        ('Paket Ekonomis', [
+            ('Paket G (Ganteng)', '45.000', 'Potong + Pijat Bahu · 15 menit'),
+            ('Paket GP (Ganteng Pisan)', '50.000', 'Potong + Pijat Kepala Bahu + Keramas · 15 menit'),
+            ('Paket GPS (Ganteng Pisan Sob)', '100.000', 'Potong + Creambath Pijat Kepala Bahu + Tonik · 30 menit'),
+            ('Paket GPSS (Ganteng Pisan Sob Sob)', '75.000', 'Potong + Keramas Tonik + Pijat Kepala Muka + Facial · 30 menit')])]),
 ]
