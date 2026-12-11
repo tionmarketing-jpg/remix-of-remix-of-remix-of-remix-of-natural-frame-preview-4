@@ -1,19 +1,21 @@
 """GGS Beauty price list (from the owner's GGS-Price-List.pdf), GGS Cowok price list (from the owner's GGS.png, written out
-in full rupiah so halves like 12.500 stay exact) and the weekend promo rule: 50% off every normal price."""
+in full rupiah so halves like 12.500 stay exact) and the weekend promo rule: 50% off every normal price, except the GGS Cowok
+sections in DISKON_COWOK (everything that includes a haircut), which get 20% off."""
 import re
 
 DISKON = 0.5
+DISKON_COWOK = {'Hair Cut': 0.2, 'Paket Ekonomis': 0.2}      # GGS Cowok section title -> discount; other sections use DISKON
 
 def rupiah(n):
     return f'{n:,}'.replace(',', '.')
 
-def harga_promo(normal):
+def harga_promo(normal, diskon=DISKON):
     """'50.000 - 100.000' -> '25.000 - 50.000', 'Start 100K' -> 'Start 50K'."""
     def half(m):
         t = m.group(0)
         if m.group(2):                                   # "100K"
-            return f'{round(int(m.group(1)) * DISKON)}K'
-        return rupiah(round(int(t.replace('.', '')) * DISKON))
+            return f'{round(int(m.group(1)) * (1 - diskon))}K'
+        return rupiah(round(int(t.replace('.', '')) * (1 - diskon)))
     return re.sub(r'(\d[\d.]*)(K)?', half, normal)
 
 # (tab label, [(section title, [(treatment, normal price)])])

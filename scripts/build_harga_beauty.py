@@ -4,7 +4,7 @@ collab frame from build_libur_collab.py (same header and footer as the promo cov
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from harga_promo import SLIDES, SLIDES_COWOK, harga_promo
+from harga_promo import SLIDES, SLIDES_COWOK, harga_promo, DISKON, DISKON_COWOK
 
 VEIL = [0, 1, 1.1, 1.2, 2]                           # keep the whole page under the paper veil: prices need a calm background
 exec(open(os.path.join(HERE, 'build_libur_collab.py')).read().split('# --- content')[0])
@@ -16,11 +16,14 @@ COWOK_T = dict(title='Harga Promo Barber', acc=(150, 106, 24), text=INK, soft=(1
                strike=(176, 130, 44), card=(255, 253, 248), tab=(255, 252, 244), tab_line=(222, 196, 140), on=INK, on_text=GL)
 DESC = 1.62                                          # a row with a second line is this many rows tall
 
-def slide(slides, T, i):
+def slide(slides, T, i, disc):                       # disc: section title -> discount, for sections that differ from DISKON
     img = FRAME.copy(); d = ImageDraw.Draw(img)
     tabs = [t for t, _ in slides]; tab, sections = slides[i]
     d.text((CX, 560), T['title'], font=F('playfair-display-500-italic', 108), fill=T['text'], anchor='mm')
-    bf = F('dm-sans-700-normal', 40); bt = 'ALL TREATMENT DISKON 50%   ·   SABTU & MINGGU, 12 – 13 DES 2026'; bw = d.textlength(bt, font=bf)
+    bt = ('HAIR CUT & PAKET DISKON 20%   ·   LAINNYA 50%' if disc else 'ALL TREATMENT DISKON 50%') + '   ·   SABTU & MINGGU, 12 – 13 DES 2026'
+    bf = F('dm-sans-700-normal', 40)
+    while d.textlength(bt, font=bf) > 1740: bf = F('dm-sans-700-normal', bf.size - 1)
+    bw = d.textlength(bt, font=bf)
     d.rounded_rectangle((CX - bw / 2 - 56, 640, CX + bw / 2 + 56, 724), radius=42, fill=INK)
     d.text((CX, 682), bt, font=bf, fill=T['badge'], anchor='mm')
     # tabs
@@ -50,16 +53,17 @@ def slide(slides, T, i):
     of_ = F('dm-sans-500-normal', round(ns * .78)); pf = F('dm-sans-700-normal', round(ns * 1.04))
     y = cy0 + PADV
     for title, rows in sections:
+        dk = disc.get(title, DISKON)
         d.text((xl, y + HH * .56), title, font=F('playfair-display-700-normal', 58), fill=T['text'], anchor='lm')
         d.text((xn, y + HH * .6), 'NORMAL', font=F('dm-sans-700-normal', 30), fill=T['soft'], anchor='rm')
-        d.text((xp, y + HH * .6), 'PROMO 50%', font=F('dm-sans-700-normal', 30), fill=T['acc'], anchor='rm')
+        d.text((xp, y + HH * .6), f'PROMO {round(dk * 100)}%', font=F('dm-sans-700-normal', 30), fill=T['acc'], anchor='rm')
         y += HH
         d.line((xl, y - 10, xp, y - 10), fill=T['line'], width=4)
         for k, r in enumerate(rows):
             name, normal = r[0], r[1]; h = rh * wt(r)
             my = y + h / 2
             if k: d.line((xl, y, xp, y), fill=T['row'], width=3)
-            promo = harga_promo(normal)
+            promo = harga_promo(normal, dk)
             ow, pw = d.textlength(normal, font=of_), d.textlength(promo, font=pf)
             xo = min(xn, xp - pw - 60)                             # wide price ranges push the normal price left
             main, _, sub = name.partition(' · ')
@@ -83,7 +87,7 @@ def slide(slides, T, i):
 
 out = sys.argv[1] if len(sys.argv) > 1 else G + 'harga/'
 os.makedirs(out, exist_ok=True)
-for pre, slides, T in (('', SLIDES, BEAUTY_T), ('cowok', SLIDES_COWOK, COWOK_T)):
+for pre, slides, T, disc in (('', SLIDES, BEAUTY_T, {}), ('cowok', SLIDES_COWOK, COWOK_T, DISKON_COWOK)):
     for i in range(len(slides)):
-        im = slide(slides, T, i); im.save(f'{out}{pre}{i + 1}.png', optimize=True)
+        im = slide(slides, T, i, disc); im.save(f'{out}{pre}{i + 1}.png', optimize=True)
         im.resize((900, 1200), Image.LANCZOS).save(f'{out}p{pre}{i + 1}.jpg', quality=85)
