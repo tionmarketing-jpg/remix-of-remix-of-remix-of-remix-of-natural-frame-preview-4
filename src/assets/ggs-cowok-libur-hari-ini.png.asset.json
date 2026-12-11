@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "fd2a75e0-34d1-4c6d-8bec-609356f9075b",
-  "project_id": "6e070d9f-945e-4150-8bfd-16364ab9155a",
-  "url": "/__l5e/assets-v1/fd2a75e0-34d1-4c6d-8bec-609356f9075b/ggs-cowok-libur-hari-ini.png",
-  "r2_key": "a/v1/6e070d9f-945e-4150-8bfd-16364ab9155a/fd2a75e0-34d1-4c6d-8bec-609356f9075b/ggs-cowok-libur-hari-ini.png",
-  "original_filename": "ggs-cowok-libur-hari-ini.png",
-  "size": 1953138,
   "content_type": "image/png",
-  "created_at": "2026-12-11T04:45:32Z"
+  "created_at": "2026-12-11T04:45:32Z",
+  "original_filename": "ggs-cowok-libur-hari-ini.png",
+  "project_id": "39302b1a-c16c-4bde-ade7-3fe8615226fc",
+  "r2_key": "a/v1/39302b1a-c16c-4bde-ade7-3fe8615226fc/fd2a75e0-34d1-4c6d-8bec-609356f9075b/ggs-cowok-libur-hari-ini.png",
+  "size": 1953138,
+  "url": "/__l5e/assets-v1/fd2a75e0-34d1-4c6d-8bec-609356f9075b/ggs-cowok-libur-hari-ini.png",
+  "version": 1
 }
