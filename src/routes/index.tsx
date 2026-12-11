@@ -16,16 +16,26 @@ export const Route = createFileRoute("/")({
 });
 
 async function download() {
-  const res = await fetch(frame.url);
-  const blob = await res.blob();
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "ggs-libur-hari-ini-HD.png";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // Inside the editor preview (an iframe) browsers often block downloads: open the HD file in a new tab instead.
+  if (window.self !== window.top) {
+    window.open(frame.url, "_blank", "noopener");
+    return;
+  }
+  try {
+    const res = await fetch(frame.url);
+    if (!res.ok) throw new Error(String(res.status));
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ggs-libur-hari-ini-HD.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch {
+    window.open(frame.url, "_blank", "noopener");
+  }
 }
 
 function Index() {
