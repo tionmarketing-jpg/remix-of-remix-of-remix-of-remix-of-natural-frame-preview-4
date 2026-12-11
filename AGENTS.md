@@ -34,3 +34,5 @@ use the editor.
 
 ## Poster scripts
 - Collab posters share one frame: `scripts/build_libur_collab.py` builds header, photos and footer above its `# --- content` marker, and other collab scripts exec that part and draw only their own content. Why: one place to change the shared Beauty x Cowok identity.
+- Price slides read their rows and the discount rule from `scripts/harga_promo.py` (tested by `scripts/test_harga_promo.py`); `scripts/build_harga_beauty.py` only draws. Why: prices change in one place and the rule stays tested.
+- The page shows one poster at a time behind two tab rows (group, then poster) in `src/routes/index.tsx`. Why: the owner does not want posters stacking down the page.
