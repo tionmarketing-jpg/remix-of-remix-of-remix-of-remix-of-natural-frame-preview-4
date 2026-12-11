@@ -88,10 +88,8 @@ async function download(src: string, file: string) {
   }
 }
 
-const groupClass = (on: boolean) =>
-  `rounded-full px-4 py-2 text-sm font-semibold transition ${on ? "bg-rose text-paper shadow-sm" : "text-ink/70 hover:text-ink"}`;
-const tabClass = (on: boolean) =>
-  `rounded-full border px-3 py-1.5 text-xs font-semibold transition ${on ? "border-ink bg-ink text-paper" : "border-ink/15 bg-paper text-ink/70 hover:border-ink/40"}`;
+const selectClass =
+  "w-full appearance-none rounded-xl border border-rose/25 bg-paper bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 8%22%3E%3Cpath d=%22M1 1l5 5 5-5%22 fill=%22none%22 stroke=%22%23b4536b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E')] bg-[length:12px] bg-[right_14px_center] bg-no-repeat py-2.5 pl-4 pr-10 text-sm font-semibold text-ink shadow-sm outline-none transition focus:border-rose";
 
 function Index() {
   const [group, setGroup] = useState(0);
@@ -100,20 +98,34 @@ function Index() {
   const p = posters[slide] ?? posters[0];
   if (!p) return null;
   return (
-    <main className="flex min-h-screen flex-col items-center gap-5 bg-background p-4 py-8">
-      <div role="tablist" aria-label="Jenis poster" className="flex flex-wrap justify-center gap-1 rounded-full border border-rose/20 bg-paper p-1">
-        {GROUPS.map((g, i) => (
-          <button key={g.label} type="button" role="tab" aria-selected={i === group} onClick={() => { setGroup(i); setSlide(0); }} className={groupClass(i === group)}>
-            {g.label}
-          </button>
-        ))}
-      </div>
-      <div role="tablist" aria-label="Slide" className="flex max-w-[540px] flex-wrap justify-center gap-1.5">
-        {posters.map((x, i) => (
-          <button key={x.label} type="button" role="tab" aria-selected={i === slide} onClick={() => setSlide(i)} className={tabClass(i === slide)}>
-            {x.label}
-          </button>
-        ))}
+    <main className="flex min-h-screen flex-col items-center gap-4 bg-background p-4 py-6">
+      <div className="flex w-full max-w-[540px] flex-col gap-2 sm:flex-row">
+        <label className="flex-1">
+          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-ink/50">Jenis poster</span>
+          <select
+            aria-label="Jenis poster"
+            value={group}
+            onChange={(e) => { setGroup(Number(e.target.value)); setSlide(0); }}
+            className={selectClass}
+          >
+            {GROUPS.map((g, i) => (
+              <option key={g.label} value={i}>{g.label}</option>
+            ))}
+          </select>
+        </label>
+        <label className="flex-1">
+          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-ink/50">Slide</span>
+          <select
+            aria-label="Slide"
+            value={slide}
+            onChange={(e) => setSlide(Number(e.target.value))}
+            className={selectClass}
+          >
+            {posters.map((x, i) => (
+              <option key={x.label} value={i}>{x.label}</option>
+            ))}
+          </select>
+        </label>
       </div>
       <section className="flex w-full max-w-[540px] flex-col items-center gap-4">
         <img key={p.src} src={p.src} alt={p.alt} fetchPriority="high" className="aspect-[3/4] w-full shadow-poster" />
