@@ -35,6 +35,9 @@ type Poster = { label: string; src: string; file: string; alt: string };
 const PROMO: Poster[] = [
   { label: "Poster Promo", src: promo.url, file: "ggs-promo-weekend-diskon-50-HD.png", alt: "GGS Beauty dan GGS Barber: spesial weekend Sabtu & Minggu, Beauty all treatment diskon 50%, Barber potong rambut diskon 20% dan lainnya 50%, dari harga normal, 12 – 13 Desember 2026, booking sebelum penuh" },
   { label: "Syarat Promo", src: syarat.url, file: "ggs-promo-weekend-syarat-booking-h1-HD.png", alt: "GGS Beauty dan GGS Barber, syarat promo weekend 12 – 13 Desember 2026: wajib booking H-1, sehari sebelum treatment. Sudah booking H-1 promo berlaku, baru booking di lokasi promo tidak berlaku" },
+];
+
+const HARGA_BEAUTY: Poster[] = [
   { label: "Nail", src: harga1.url, file: "ggs-beauty-harga-promo-1-nail-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Nail: harga normal dicoret dan harga diskon 50%" },
   { label: "Hair", src: harga2.url, file: "ggs-beauty-harga-promo-2-hair-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Hair: harga normal dicoret dan harga diskon 50%" },
   { label: "Colour", src: harga3.url, file: "ggs-beauty-harga-promo-3-colour-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Colour: harga normal dicoret dan harga diskon 50%" },
@@ -42,8 +45,11 @@ const PROMO: Poster[] = [
   { label: "Massage", src: harga5.url, file: "ggs-beauty-harga-promo-5-massage-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Massage: harga normal dicoret dan harga diskon 50%" },
   { label: "Body", src: harga6.url, file: "ggs-beauty-harga-promo-6-body-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Body: harga normal dicoret dan harga diskon 50%" },
   { label: "Paket & Anak", src: harga7.url, file: "ggs-beauty-harga-promo-7-paket-anak-HD.png", alt: "GGS Beauty harga promo weekend 12 – 13 Desember 2026, Paket & Anak: harga normal dicoret dan harga diskon 50%" },
-  { label: "Cowok: Hair Cut", src: hargaCowok1.url, file: "ggs-cowok-harga-promo-1-hair-cut-addition-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Cut diskon 20% dan Addition diskon 50%, harga normal dicoret" },
-  { label: "Cowok: Styling & Paket", src: hargaCowok2.url, file: "ggs-cowok-harga-promo-2-styling-paket-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Styling diskon 50% dan Paket Ekonomis diskon 20%, harga normal dicoret" },
+];
+
+const HARGA_COWOK: Poster[] = [
+  { label: "Hair Cut & Addition", src: hargaCowok1.url, file: "ggs-cowok-harga-promo-1-hair-cut-addition-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Cut diskon 20% dan Addition diskon 50%, harga normal dicoret" },
+  { label: "Styling & Paket", src: hargaCowok2.url, file: "ggs-cowok-harga-promo-2-styling-paket-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Styling diskon 50% dan Paket Ekonomis diskon 20%, harga normal dicoret" },
 ];
 
 const LIBUR: Poster[] = [
@@ -54,7 +60,9 @@ const LIBUR: Poster[] = [
 ];
 
 const GROUPS = [
-  { label: "Promo Weekend 50%", posters: PROMO },
+  { label: "Promo Bersama", posters: PROMO },
+  { label: "Harga Beauty", posters: HARGA_BEAUTY },
+  { label: "Harga Cowok", posters: HARGA_COWOK },
   { label: "Hari Ini Libur", posters: LIBUR },
 ];
 
@@ -80,8 +88,10 @@ async function download(src: string, file: string) {
   }
 }
 
+const groupClass = (on: boolean) =>
+  `rounded-full px-4 py-2 text-sm font-semibold transition ${on ? "bg-rose text-paper shadow-sm" : "text-ink/70 hover:text-ink"}`;
 const tabClass = (on: boolean) =>
-  `rounded-full border px-4 py-2 text-sm font-semibold transition ${on ? "border-rose bg-rose text-paper" : "border-rose/30 bg-paper text-ink hover:border-rose"}`;
+  `rounded-full border px-3 py-1.5 text-xs font-semibold transition ${on ? "border-ink bg-ink text-paper" : "border-ink/15 bg-paper text-ink/70 hover:border-ink/40"}`;
 
 function Index() {
   const [group, setGroup] = useState(0);
@@ -91,14 +101,14 @@ function Index() {
   if (!p) return null;
   return (
     <main className="flex min-h-screen flex-col items-center gap-5 bg-background p-4 py-8">
-      <div role="tablist" aria-label="Jenis poster" className="flex flex-wrap justify-center gap-2">
+      <div role="tablist" aria-label="Jenis poster" className="flex flex-wrap justify-center gap-1 rounded-full border border-rose/20 bg-paper p-1">
         {GROUPS.map((g, i) => (
-          <button key={g.label} type="button" role="tab" aria-selected={i === group} onClick={() => { setGroup(i); setSlide(0); }} className={tabClass(i === group)}>
+          <button key={g.label} type="button" role="tab" aria-selected={i === group} onClick={() => { setGroup(i); setSlide(0); }} className={groupClass(i === group)}>
             {g.label}
           </button>
         ))}
       </div>
-      <div role="tablist" aria-label="Slide" className="flex max-w-[640px] flex-wrap justify-center gap-2">
+      <div role="tablist" aria-label="Slide" className="flex max-w-[540px] flex-wrap justify-center gap-1.5">
         {posters.map((x, i) => (
           <button key={x.label} type="button" role="tab" aria-selected={i === slide} onClick={() => setSlide(i)} className={tabClass(i === slide)}>
             {x.label}
