@@ -35,5 +35,7 @@ use the editor.
 ## Poster scripts
 - Collab posters share one frame: `scripts/build_libur_collab.py` builds header, photos and footer above its `# --- content` marker, and other collab scripts exec that part and draw only their own content. Why: one place to change the shared Beauty x Cowok identity.
 - Price slides read their rows and the discount rule from `scripts/harga_promo.py` (tested by `scripts/test_harga_promo.py`); `scripts/build_harga_beauty.py` only draws, for both brands (one theme per brand); per-section discount exceptions live in a title-to-discount map in `harga_promo.py`. Why: prices change in one place and the rule stays tested.
-- The page shows one poster at a time behind two tab rows (group, then poster) in `src/routes/index.tsx`. Why: the owner does not want posters stacking down the page.
+- The page shows one poster at a time behind compact group and slide dropdowns in `src/routes/index.tsx`. Why: the owner does not want posters stacking down the page.
 - Promo slides that share the cover's background exec `scripts/build_promo_collab.py` above its `# --- offer` marker and draw only their own content. Why: the cover background and frame stay defined once.
+- Editable Cowok portfolios live in `src/components/pakem-cowok.tsx`, rendering uploaded photos locally to a 2160x2880 canvas and preparing a PNG before download; static posters remain prebuilt. Why: changing photos and capster names needs instant, private previews without replacing existing posters.
+- The editable Cowok portfolio copies its header and gold ribbon from the existing Cowok poster asset. Why: preserve the owner's established logo, wordmark and contact identity.
